@@ -17189,6 +17189,18 @@
     "@topShelfAppBanner": {
         "description": "Top Shelf option that shows only the static Moonfin logo banner, nothing from the library"
     },
+    "androidTvHomeScreen": "Android TV home screen",
+    "@androidTvHomeScreen": {
+        "description": "Section header in Home Screen settings for options that affect the Android TV / Google TV launcher outside the app"
+    },
+    "androidTvHomeScreenEnabled": "Show media on the home screen",
+    "@androidTvHomeScreenEnabled": {
+        "description": "Android TV settings switch that lets Moonfin put its Watch Next items and channel rows on the Android TV / Google TV home screen"
+    },
+    "androidTvHomeScreenEnabledDescription": "Show what you're watching and Moonfin's rows on the Android TV home screen. Turning this off removes them. This setting stays on this device.",
+    "@androidTvHomeScreenEnabledDescription": {
+        "description": "Android TV settings subtitle for the switch that shows Moonfin media on the Android TV / Google TV home screen"
+    },
     "keepVideoClearOfDynamicIsland": "Keep Video Clear of the Dynamic Island",
     "@keepVideoClearOfDynamicIsland": {
         "description": "iPhone playback setting that holds the picture back from the camera housing in landscape"

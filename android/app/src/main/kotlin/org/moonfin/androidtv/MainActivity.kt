@@ -882,6 +882,10 @@ class MainActivity : AudioServiceActivity(), GamepadsCompatibleActivity {
                     channelPublisher.clearChannels()
                     result.success(null)
                 }
+                "removeChannels" -> {
+                    channelPublisher.removeChannels()
+                    result.success(null)
+                }
                 "getInitialDeepLink" -> {
                     result.success(pendingDeepLink)
                     pendingDeepLink = null

@@ -30170,6 +30170,24 @@ abstract class AppLocalizations {
   /// **'Moonfin banner'**
   String get topShelfAppBanner;
 
+  /// Section header in Home Screen settings for options that affect the Android TV / Google TV launcher outside the app
+  ///
+  /// In en, this message translates to:
+  /// **'Android TV home screen'**
+  String get androidTvHomeScreen;
+
+  /// Android TV settings switch that lets Moonfin put its Watch Next items and channel rows on the Android TV / Google TV home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Show media on the home screen'**
+  String get androidTvHomeScreenEnabled;
+
+  /// Android TV settings subtitle for the switch that shows Moonfin media on the Android TV / Google TV home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Show what you\'re watching and Moonfin\'s rows on the Android TV home screen. Turning this off removes them. This setting stays on this device.'**
+  String get androidTvHomeScreenEnabledDescription;
+
   /// iPhone playback setting that holds the picture back from the camera housing in landscape
   ///
   /// In en, this message translates to:

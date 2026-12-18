@@ -17605,6 +17605,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get topShelfAppBanner => 'Moonfin-banneri';
 
   @override
+  String get androidTvHomeScreen => 'Android TV home screen';
+
+  @override
+  String get androidTvHomeScreenEnabled => 'Show media on the home screen';
+
+  @override
+  String get androidTvHomeScreenEnabledDescription =>
+      'Show what you\'re watching and Moonfin\'s rows on the Android TV home screen. Turning this off removes them. This setting stays on this device.';
+
+  @override
   String get keepVideoClearOfDynamicIsland =>
       'Varmista että video ei peitä Dynamic Islandia';
 

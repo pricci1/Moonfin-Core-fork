@@ -71,6 +71,21 @@ class _HomeScreenCategoryScreenState extends State<_HomeScreenCategoryScreen> {
     _pushPersonalizationSync();
   }
 
+  // The services read the saved value, so it's written before they run.
+  Future<void> _onAndroidTvHomeScreenChanged(bool enabled) async {
+    await _prefs.set(UserPreferences.androidTvHomeScreenEnabled, enabled);
+    final watchNext = WatchNextService();
+    if (enabled) {
+      watchNext.republish();
+      watchNext.schedulePeriodicRefresh();
+      TvChannelsService().update();
+    } else {
+      watchNext.cancelPeriodicRefresh();
+      watchNext.clear();
+      TvChannelsService().remove();
+    }
+  }
+
   String _mediaTypeBadgeBehaviorLabel(
     AppLocalizations l10n,
     MediaTypeBadgeBehavior behavior,
@@ -517,6 +532,20 @@ class _HomeScreenCategoryScreenState extends State<_HomeScreenCategoryScreen> {
                     TopShelfContent.appBanner => l10n.topShelfAppBanner,
                   },
                   onChanged: TopShelfService().refresh,
+                ),
+              ],
+            ),
+          ],
+          if (PlatformDetection.isAndroid && PlatformDetection.isTV) ...[
+            _SectionHeader(l10n.androidTvHomeScreen),
+            adaptiveListSection(
+              children: [
+                SwitchPreferenceTile(
+                  preference: UserPreferences.androidTvHomeScreenEnabled,
+                  title: l10n.androidTvHomeScreenEnabled,
+                  subtitle: l10n.androidTvHomeScreenEnabledDescription,
+                  icon: Icons.tv,
+                  onChangedValue: _onAndroidTvHomeScreenChanged,
                 ),
               ],
             ),

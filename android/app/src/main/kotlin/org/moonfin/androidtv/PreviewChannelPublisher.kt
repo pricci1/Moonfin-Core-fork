@@ -47,6 +47,28 @@ class PreviewChannelPublisher(private val context: Context) {
         runCatching { deleteAllPrograms() }
     }
 
+    /**
+     * Takes every Moonfin row off the home screen, the channels as well as
+     * their programs, for when the user turns the home screen integration off.
+     * Clearing keeps the empty channels so their place on the launcher
+     * survives a sign-out; this doesn't.
+     */
+    fun removeChannels() {
+        if (!isSupported) return
+        io.execute { runCatching { deleteEverything() } }
+    }
+
+    fun removeChannelsNow() {
+        if (!isSupported) return
+        runCatching { deleteEverything() }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun deleteEverything() {
+        deleteAllPrograms()
+        cleanUpObsoleteChannels(emptySet())
+    }
+
     @RequiresApi(Build.VERSION_CODES.O)
     private fun updateChannels(channels: List<Map<String, Any?>>) {
         // Every preview program here belongs to us, so wiping ours and

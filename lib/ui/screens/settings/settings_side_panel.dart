@@ -23,6 +23,8 @@ import '../../../data/services/kids_ask.dart';
 import '../../../data/services/plugin_sync_service.dart';
 import '../../../data/services/custom_external_lists_service.dart';
 import '../../../data/services/topshelf_service.dart';
+import '../../../data/services/tv_channels_service.dart';
+import '../../../data/services/watch_next_service.dart';
 import '../../../data/services/app_icon_service.dart';
 import '../../../data/models/media_segment.dart';
 import '../../../data/utils/media_segment_actions.dart';

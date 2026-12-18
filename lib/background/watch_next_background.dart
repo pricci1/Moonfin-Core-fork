@@ -27,8 +27,18 @@ Future<void> watchNextBackgroundMain() async {
   try {
     await configureBackgroundDependencies();
 
-    final client = await HeadlessSessionBootstrap().restoreClient();
-    permanent = client == null;
+    // Turned off from settings: make sure nothing is left on the home screen
+    // and don't ask the server for anything.
+    final enabled = WatchNextService.homeScreenEnabled;
+    if (!enabled) {
+      await channel.invokeMethod('clear');
+      await channel.invokeMethod('removeChannels');
+      ok = true;
+    }
+
+    final client =
+        enabled ? await HeadlessSessionBootstrap().restoreClient() : null;
+    permanent = enabled && client == null;
     if (client != null) {
       final factory = GetIt.instance<MediaServerClientFactory>();
       var serverId = client.baseUrl;

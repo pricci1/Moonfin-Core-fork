@@ -5,12 +5,20 @@ import 'package:get_it/get_it.dart';
 import 'package:server_core/server_core.dart';
 
 import '../../playback/car_artwork.dart';
+import '../../preference/user_preferences.dart';
 import '../../util/platform_detection.dart';
 import '../models/aggregated_item.dart';
 import '../models/home_row.dart';
 import 'deep_link_service.dart';
 
 class WatchNextService {
+  // One instance app wide so turning the home screen off or signing out
+  // cancels the publish Home already asked for, and turning it back on can
+  // republish the rows Home last loaded.
+  factory WatchNextService() => _instance;
+  WatchNextService._();
+  static final WatchNextService _instance = WatchNextService._();
+
   static const _channel = MethodChannel('org.moonfin.androidtv/watch_next');
   static const _maxItems = 20;
   // This window lets the progressive home-section loads on a cold start
@@ -19,14 +27,26 @@ class WatchNextService {
 
   Timer? _debounce;
   String? _lastPublishedSignature;
+  List<HomeRow> _lastRows = const [];
 
   bool get _enabled => PlatformDetection.isAndroid && PlatformDetection.isTV;
 
+  /// Whether the user lets Moonfin put media on the Android TV home screen.
+  static bool get homeScreenEnabled => GetIt.instance<UserPreferences>().get(
+    UserPreferences.androidTvHomeScreenEnabled,
+  );
+
   void update(List<HomeRow> rows) {
     if (!_enabled) return;
+    _lastRows = rows;
+    if (!homeScreenEnabled) return;
     _debounce?.cancel();
     _debounce = Timer(_debounceDelay, () => unawaited(_publish(rows)));
   }
+
+  /// Publishes the rows Home last loaded again, for when the home screen is
+  /// turned back on.
+  void republish() => update(_lastRows);
 
   void clear() {
     if (!_enabled) return;
@@ -36,7 +56,7 @@ class WatchNextService {
   }
 
   void schedulePeriodicRefresh() {
-    if (!_enabled) return;
+    if (!_enabled || !homeScreenEnabled) return;
     unawaited(_channel.invokeMethod('schedulePeriodic').catchError((_) {}));
   }
 
@@ -55,6 +75,8 @@ class WatchNextService {
       await CarArtwork.instance.ensureReady();
       final client = GetIt.instance<MediaServerClient>();
       final items = buildItems(rows, client);
+      // Turned off while this was being built.
+      if (!homeScreenEnabled) return;
 
       if (items.isEmpty) {
         await _channel.invokeMethod('clear');

@@ -62,7 +62,7 @@ class TvChannelsService {
   /// whatever the user opens next. The launcher only shows them once the app
   /// is in the background, so they're published then.
   void update() {
-    if (!_enabled) return;
+    if (!_enabled || !WatchNextService.homeScreenEnabled) return;
     _pending = true;
     _lifecycle ??= AppLifecycleListener(onHide: _publishPending);
     // A load that finishes after the app was hidden has no hide left to wait
@@ -81,7 +81,7 @@ class TvChannelsService {
   }
 
   Future<void> publish() async {
-    if (!_enabled) return;
+    if (!_enabled || !WatchNextService.homeScreenEnabled) return;
     final generation = ++_generation;
     try {
       final client = GetIt.instance<MediaServerClient>();
@@ -104,6 +104,17 @@ class TvChannelsService {
     _generation++;
     _lastPublishedSignature = null;
     unawaited(_channel.invokeMethod('clearChannels').catchError((_) {}));
+  }
+
+  /// Takes Moonfin's channel rows off the home screen altogether, for when
+  /// the user turns the home screen integration off. [clear] keeps the empty
+  /// rows so their place survives signing out; this deletes them.
+  void remove() {
+    if (!_enabled) return;
+    _pending = false;
+    _generation++;
+    _lastPublishedSignature = null;
+    unawaited(_channel.invokeMethod('removeChannels').catchError((_) {}));
   }
 
   static String _serverIdFor(MediaServerClient client) {

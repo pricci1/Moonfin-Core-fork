@@ -1218,6 +1218,20 @@ List<_SettingsSearchEntry> _buildSettingsSearchIndex({
         subtitle: l10n.topShelfDescription,
         keywords: ['apple tv', 'top shelf', 'banner', 'latest', 'launcher'],
       ),
+    if (PlatformDetection.isAndroid && PlatformDetection.isTV)
+      home.leaf(
+        'pref_android_tv_home_screen_enabled',
+        l10n.androidTvHomeScreenEnabled,
+        subtitle: l10n.androidTvHomeScreenEnabledDescription,
+        keywords: [
+          'android tv',
+          'google tv',
+          'launcher',
+          'channels',
+          'watch next',
+          'recommendations',
+        ],
+      ),
     homeSections.screen(keywords: [
       'reorder rows',
       'toggle rows',

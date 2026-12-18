@@ -108,6 +108,12 @@ class WatchNextWorker(
                                 withContext(Dispatchers.Main) { result.success(null) }
                             }
                         }
+                        "removeChannels" -> {
+                            ioScope.launch {
+                                channelPublisher.removeChannelsNow()
+                                withContext(Dispatchers.Main) { result.success(null) }
+                            }
+                        }
                         "backgroundComplete" -> {
                             val ok = call.argument<Boolean>("ok") ?: false
                             permanentFailure =

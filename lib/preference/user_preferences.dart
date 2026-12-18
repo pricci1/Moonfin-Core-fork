@@ -2190,6 +2190,15 @@ class UserPreferences extends ChangeNotifier {
     values: TopShelfContent.values,
   );
 
+  /// Whether Moonfin puts media on the Android TV / Google TV home screen: the
+  /// Watch Next row and Moonfin's own channel rows. Like the Top Shelf, the
+  /// launcher belongs to the device, so this is neither synced nor scoped to
+  /// an account.
+  static final androidTvHomeScreenEnabled = Preference(
+    key: 'pref_android_tv_home_screen_enabled',
+    defaultValue: true,
+  );
+
   static final visualTheme = EnumPreference(
     key: 'app_theme_id',
     defaultValue: PlatformDetection.isApple || PlatformDetection.isAppleTV
